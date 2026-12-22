@@ -1,23 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTestDefaults } from '../../testing/test-providers';
+import { AuthCallbackComponent } from './auth-callback';
 
-import { AuthCallback } from './auth-callback';
-
-describe('AuthCallback', () => {
-  let component: AuthCallback;
-  let fixture: ComponentFixture<AuthCallback>;
+describe('AuthCallbackComponent', () => {
+  let fixture: ComponentFixture<AuthCallbackComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AuthCallback]
-    })
-    .compileComponents();
+      imports: [AuthCallbackComponent],
+      providers: provideTestDefaults()
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(AuthCallback);
-    component = fixture.componentInstance;
+    fixture = TestBed.createComponent(AuthCallbackComponent);
     await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });
