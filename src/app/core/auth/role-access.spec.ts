@@ -10,7 +10,9 @@ const ROLES: Record<string, readonly string[]> = {
   employee: ['dashboard.view', 'leaves.apply', 'leaves.view.own', 'payroll.view.own'],
   lineManager: ['dashboard.view', 'employees.view', 'leaves.apply', 'leaves.approve', 'leaves.view.all', 'leaves.view.own', 'payroll.view.own'],
   hrManager: ['dashboard.view', 'employees.create', 'employees.delete', 'employees.edit', 'employees.view', 'leaves.apply', 'leaves.approve',
-    'leaves.view.all', 'leaves.view.own', 'payroll.approve', 'payroll.run', 'payroll.view.all', 'payroll.view.own', 'settings.view'],
+    'leaves.view.all', 'leaves.view.own', 'payroll.approve', 'payroll.run', 'payroll.view.all', 'payroll.view.own', 'settings.view',
+    // sql/roles/27 (ali chose 2026-12-22): seed ke mutabiq baad mein aaye codes bhi
+    'safety.manage', 'reports.build', 'letters.issue', 'ai.use', 'ai.insights', 'ai.screening'],
   // Payroll approver jaisa custom role: sirf approve, view.all nahi
   payrollApprover: ['dashboard.view', 'payroll.approve']
 };
@@ -70,11 +72,13 @@ describe('role access (sidebar + route guards)', () => {
     expect(canOpen(ROLES['lineManager'], 'app/payroll/salaries')).toBe(false);
   });
 
-  it('HR Manager gets people + payroll, not users/roles/company setup', () => {
+  it('HR Manager gets people, payroll, report builder and AI, not users/roles/leave+attendance setup', () => {
     const nav = visibleNav(ROLES['hrManager']);
     expect(nav).toEqual(expect.arrayContaining(['/app/employees', '/app/bulk-import', '/app/payroll/runs',
-      '/app/payroll/salaries', '/app/payroll/structure', '/app/payroll/setup', '/app/compliance/audit', '/app/admin/company']));
-    for (const hidden of ['/app/admin/users', '/app/admin/roles', '/app/leave-setup', '/app/attendance-setup', '/app/ai']) {
+      '/app/payroll/salaries', '/app/payroll/structure', '/app/payroll/setup', '/app/compliance/audit', '/app/admin/company',
+      '/app/reports/builder', '/app/ai']));
+    expect(canOpen(ROLES['hrManager'], 'app/reports/builder/template/x')).toBe(true);
+    for (const hidden of ['/app/admin/users', '/app/admin/roles', '/app/leave-setup', '/app/attendance-setup']) {
       expect(nav).not.toContain(hidden);
     }
   });
