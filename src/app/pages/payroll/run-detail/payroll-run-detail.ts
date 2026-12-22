@@ -7,6 +7,7 @@ import { buildGuilloche } from '../../../shared/guilloche/guilloche';
 import { utc } from '../../admin/admin.models';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { AlertService } from '../../../services/alert/alert';
+import { P, PermissionService } from '../../../core/auth/permissions';
 import { PayrollService } from '../payroll.service';
 import { PaginationComponent } from '../../../shared/pagination/pagination';
 import { clientPager } from '../../../shared/pagination/client-pager';
@@ -22,6 +23,7 @@ type PendingAction = 'approve' | 'cancel' | null;
 })
 export class PayrollRunDetailComponent {
   private readonly api = inject(PayrollService);
+  private readonly perm = inject(PermissionService);
   private readonly router = inject(Router);
   private readonly alert = inject(AlertService);
   private readonly translate = inject(TranslateService);
@@ -43,9 +45,12 @@ export class PayrollRunDetailComponent {
   readonly confirm = signal<PendingAction>(null);
 
   readonly status = computed(() => this.run()?.status);
-  readonly canCalculate = computed(() => ['Draft', 'Calculated', 'Failed'].includes(this.status() ?? ''));
-  readonly canApprove = computed(() => this.status() === 'Calculated');
-  readonly canCancel = computed(() => ['Draft', 'Calculated', 'Failed'].includes(this.status() ?? ''));
+  // Status + permission dono: calculate/cancel = payroll.run, approve = payroll.approve (API bhi yehi maangti hai)
+  private readonly hasRun = this.perm.hasAny(P.payrollRun);
+  private readonly hasApprove = this.perm.hasAny(P.payrollApprove);
+  readonly canCalculate = computed(() => this.hasRun && ['Draft', 'Calculated', 'Failed'].includes(this.status() ?? ''));
+  readonly canApprove = computed(() => this.hasApprove && this.status() === 'Calculated');
+  readonly canCancel = computed(() => this.hasRun && ['Draft', 'Calculated', 'Failed'].includes(this.status() ?? ''));
   /** Calculate se pehle totals 0 hote hain — 0.00 dikhane ke bajaye khali. */
   readonly hasTotals = computed(() => !!this.run()?.calculatedAt);
   readonly isLocked = computed(() => ['Approved', 'Paid'].includes(this.status() ?? ''));

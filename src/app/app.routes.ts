@@ -111,15 +111,16 @@ export const routes: Routes = [
       {
         path: 'payroll',
         canActivate: [permissionGuard],
-        data: { permission: [P.payrollViewAll, P.payrollRun] },
+        data: { permission: [P.payrollViewAll, P.payrollRun, P.payrollApprove] },   // API reads: view.all | run | approve
         children: [
           { path: '', pathMatch: 'full', redirectTo: 'runs' },
           { path: 'runs', component: PayrollRunsComponent, data: { titleKey: 'nav.payrollRuns' } },
           { path: 'runs/:id', component: PayrollRunDetailComponent, data: { titleKey: 'nav.payrollRuns' } },
           { path: 'runs/:runId/payslips/:id', component: PayslipComponent, data: { titleKey: 'payroll.payslip.title' } },
           { path: 'salaries', component: EmployeeSalariesComponent, data: { titleKey: 'nav.employeeSalaries' } },
-          { path: 'structure', component: SalaryStructureComponent, data: { titleKey: 'nav.salaryStructure' } },
-          { path: 'setup', component: PayrollSetupComponent, data: { titleKey: 'nav.payrollSetup' } }
+          // Sidebar ki tarah sirf payroll.run: ye dono pages poore edit forms hain
+          { path: 'structure', component: SalaryStructureComponent, canActivate: [permissionGuard], data: { titleKey: 'nav.salaryStructure', permission: P.payrollRun } },
+          { path: 'setup', component: PayrollSetupComponent, canActivate: [permissionGuard], data: { titleKey: 'nav.payrollSetup', permission: P.payrollRun } }
         ]
       },
       {

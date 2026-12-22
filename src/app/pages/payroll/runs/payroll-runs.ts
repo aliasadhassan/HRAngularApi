@@ -6,6 +6,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { AlertService } from '../../../services/alert/alert';
+import { P, PermissionService } from '../../../core/auth/permissions';
 import { PayrollService } from '../payroll.service';
 import { PaginationComponent } from '../../../shared/pagination/pagination';
 import { clientPager } from '../../../shared/pagination/client-pager';
@@ -19,6 +20,9 @@ import { PayGroup, PayPeriod, PayrollRun, RUN_STATUS_CHIP } from '../payroll.mod
 })
 export class PayrollRunsComponent {
   private readonly api = inject(PayrollService);
+  private readonly perm = inject(PermissionService);
+  /** Naya run sirf payroll.run wala bana sakta hai; view.all / approve wale sirf dekhte hain */
+  readonly canRun = this.perm.hasAny(P.payrollRun);
   private readonly router = inject(Router);
   private readonly alert = inject(AlertService);
   private readonly translate = inject(TranslateService);

@@ -23,7 +23,7 @@
       </select>
     </div>
 
-    @if (selected().size) {
+    @if (canRun && selected().size) {
       <div class="bulkbar">
         <span>{{ 'salaries.selected' | translate: { n: selected().size } }}</span>
         <select [(ngModel)]="bulkGroupId" [attr.aria-label]="'payroll.runs.payGroup' | translate">
@@ -38,7 +38,7 @@
       <table class="ledger-table">
         <thead>
           <tr>
-            <th class="pick"><input type="checkbox" [checked]="allSelected()" (change)="toggleAll()" [attr.aria-label]="'salaries.selectAll' | translate" /></th>
+            <th class="pick">@if (canRun) { <input type="checkbox" [checked]="allSelected()" (change)="toggleAll()" [attr.aria-label]="'salaries.selectAll' | translate" /> }</th>
             <th>{{ 'payroll.detail.employee' | translate }}</th>
             <th>{{ 'payroll.runs.payGroup' | translate }}</th>
             <th class="end">{{ 'salaries.currentSalary' | translate }}</th>
@@ -53,8 +53,8 @@
           } @else {
             @for (r of rows(); track r.employeeId) {
               <tr class="is-link" tabindex="0" (click)="open(r)" (keydown.enter)="open(r)" [class.is-dim]="!r.isActive">
-                <td class="pick" (click)="toggle(r.employeeId, $event)">
-                  <input type="checkbox" [checked]="selected().has(r.employeeId)" [attr.aria-label]="r.fullName" />
+                <td class="pick" (click)="canRun && toggle(r.employeeId, $event)">
+                  @if (canRun) { <input type="checkbox" [checked]="selected().has(r.employeeId)" [attr.aria-label]="r.fullName" /> }
                 </td>
                 <td>
                   <span class="cell-main">{{ r.fullName }}</span>
@@ -123,7 +123,9 @@
               <span class="note-basis">/ {{ 'salaries.per.' + cur.salaryBasis | translate }}</span>
             </div>
             <p class="note-meta">{{ cur.templateName }} · {{ 'salaries.since' | translate: { date: (cur.effectiveFrom | date: 'd MMM y' : undefined : lang()) } }}</p>
-            <button type="button" class="btn btn-brass btn-small" (click)="startRevise()">{{ 'salaries.revise' | translate }}</button>
+            @if (canRun) {
+              <button type="button" class="btn btn-brass btn-small" (click)="startRevise()">{{ 'salaries.revise' | translate }}</button>
+            }
           </section>
 
           <!-- Components & overrides -->
@@ -146,7 +148,7 @@
                       }
                     </span>
                   </div>
-                  @if (l.calcType !== 'Remainder') {
+                  @if (canRun && l.calcType !== 'Remainder') {
                     <div class="row-actions">
                       @if (o) {
                         <button type="button" class="btn-link" (click)="resetOverride(l.payComponentId)">{{ 'salaries.useTemplate' | translate }}</button>

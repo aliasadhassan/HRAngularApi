@@ -64,8 +64,8 @@ export const NAV_SECTIONS: NavSection[] = [
   {
     title: 'nav.payroll',
     items: [
-      { icon: 'receipt_long', label: 'nav.payrollRuns', route: '/app/payroll/runs', permission: P.payrollViewAll },
-      { icon: 'request_quote', label: 'nav.employeeSalaries', route: '/app/payroll/salaries', permission: P.payrollViewAll },
+      { icon: 'receipt_long', label: 'nav.payrollRuns', route: '/app/payroll/runs', permission: [P.payrollViewAll, P.payrollApprove] },
+      { icon: 'request_quote', label: 'nav.employeeSalaries', route: '/app/payroll/salaries', permission: [P.payrollViewAll, P.payrollApprove] },
       { icon: 'account_tree', label: 'nav.salaryStructure', route: '/app/payroll/structure', permission: P.payrollRun },
       { icon: 'tune', label: 'nav.payrollSetup', route: '/app/payroll/setup', permission: P.payrollRun },
       { icon: 'account_balance', label: 'nav.loansAdvances', route: '/app/payroll/loans', permission: [P.payrollViewOwn, P.payrollViewAll, P.payrollApprove] },   // employee bhi request karta hai

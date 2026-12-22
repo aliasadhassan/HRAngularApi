@@ -1,10 +1,12 @@
 <div class="page">
   <header class="page-intro">
     <p>{{ 'payroll.runs.intro' | translate }}</p>
-    <button type="button" class="btn btn-ink" (click)="openDrawer()">
-      <span class="material-icons-outlined" aria-hidden="true">add</span>
-      {{ 'payroll.runs.new' | translate }}
-    </button>
+    @if (canRun) {
+      <button type="button" class="btn btn-ink" (click)="openDrawer()">
+        <span class="material-icons-outlined" aria-hidden="true">add</span>
+        {{ 'payroll.runs.new' | translate }}
+      </button>
+    }
   </header>
 
   @if (loadError()) {
@@ -85,7 +87,9 @@
         <span class="material-icons-outlined" aria-hidden="true">receipt_long</span>
         <h3>{{ 'payroll.runs.emptyTitle' | translate }}</h3>
         <p>{{ 'payroll.runs.emptyBody' | translate }}</p>
-        <button type="button" class="btn btn-ink" (click)="openDrawer()">{{ 'payroll.runs.new' | translate }}</button>
+        @if (canRun) {
+          <button type="button" class="btn btn-ink" (click)="openDrawer()">{{ 'payroll.runs.new' | translate }}</button>
+        }
       </div>
     }
   </section>
