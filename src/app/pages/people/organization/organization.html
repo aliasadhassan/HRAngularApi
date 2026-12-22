@@ -1,9 +1,11 @@
 <div class="page">
   <header class="page-intro">
     <p>{{ 'org.intro' | translate }}</p>
-    <button type="button" class="btn btn-ink" (click)="tab() === 'departments' ? openDept() : tab() === 'designations' ? openDesig() : openLoc()">
-      <span class="material-icons-outlined" aria-hidden="true">add</span>{{ 'org.new.' + tab() | translate }}
-    </button>
+    @if (canEdit) {
+      <button type="button" class="btn btn-ink" (click)="tab() === 'departments' ? openDept() : tab() === 'designations' ? openDesig() : openLoc()">
+        <span class="material-icons-outlined" aria-hidden="true">add</span>{{ 'org.new.' + tab() | translate }}
+      </button>
+    }
   </header>
 
   <nav class="tabs">
@@ -26,7 +28,7 @@
           <thead><tr><th>{{ 'org.department' | translate }}</th><th>{{ 'org.parent' | translate }}</th><th>{{ 'org.head' | translate }}</th><th class="end">{{ 'org.people' | translate }}</th></tr></thead>
           <tbody>
             @for (d of pagedDepartments(); track d.id) {
-              <tr class="is-link" tabindex="0" (click)="openDept(d)" (keydown.enter)="openDept(d)" [class.is-dim]="!d.isActive">
+              <tr [class.is-link]="canEdit" [attr.tabindex]="canEdit ? 0 : null" (click)="canEdit && openDept(d)" (keydown.enter)="canEdit && openDept(d)" [class.is-dim]="!d.isActive">
                 <td><span class="cell-main">{{ d.name }} <span class="mono dim">{{ d.code }}</span></span>@if (d.description) { <span class="cell-sub">{{ d.description }}</span> }</td>
                 <td>{{ d.parentName ?? '—' }}</td>
                 <td>{{ d.headName ?? '—' }}</td>
@@ -41,7 +43,7 @@
           <thead><tr><th>{{ 'org.designation' | translate }}</th><th>{{ 'org.level' | translate }}</th><th class="end">{{ 'org.people' | translate }}</th></tr></thead>
           <tbody>
             @for (d of pagedDesignations(); track d.id) {
-              <tr class="is-link" tabindex="0" (click)="openDesig(d)" (keydown.enter)="openDesig(d)" [class.is-dim]="!d.isActive">
+              <tr [class.is-link]="canEdit" [attr.tabindex]="canEdit ? 0 : null" (click)="canEdit && openDesig(d)" (keydown.enter)="canEdit && openDesig(d)" [class.is-dim]="!d.isActive">
                 <td><span class="cell-main">{{ d.title }}</span>@if (d.description) { <span class="cell-sub">{{ d.description }}</span> }</td>
                 <td>@if (d.level) { <span class="level num">L{{ d.level }}</span> } @else { — }</td>
                 <td class="end num">{{ d.employeeCount }}</td>
@@ -55,7 +57,7 @@
           <thead><tr><th>{{ 'org.location' | translate }}</th><th>{{ 'admin.company.timeZone' | translate }}</th><th>{{ 'admin.company.workWeek' | translate }}</th><th class="end">{{ 'org.people' | translate }}</th></tr></thead>
           <tbody>
             @for (l of pagedLocations(); track l.id) {
-              <tr class="is-link" tabindex="0" (click)="openLoc(l)" (keydown.enter)="openLoc(l)" [class.is-dim]="!l.isActive">
+              <tr [class.is-link]="canEdit" [attr.tabindex]="canEdit ? 0 : null" (click)="canEdit && openLoc(l)" (keydown.enter)="canEdit && openLoc(l)" [class.is-dim]="!l.isActive">
                 <td>
                   <span class="cell-main">{{ l.name }} <span class="mono dim">{{ l.code }}</span> @if (l.isHeadOffice) { <span class="chip chip-ink">{{ 'org.headOffice' | translate }}</span> }</span>
                   <span class="cell-sub">{{ [l.city, l.countryCode].join(', ') }}</span>

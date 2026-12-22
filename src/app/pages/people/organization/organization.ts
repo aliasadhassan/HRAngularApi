@@ -5,6 +5,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { AlertService } from '../../../services/alert/alert';
+import { P, PermissionService } from '../../../core/auth/permissions';
 import { PayrollService } from '../../payroll/payroll.service';
 import { PeopleService } from '../people.service';
 import { DEFAULT_PAGE_SIZE, PaginationComponent } from '../../../shared/pagination/pagination';
@@ -23,6 +24,8 @@ const DAY_KEYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 })
 export class OrganizationComponent {
   private readonly api = inject(PeopleService);
+  /** Department/designation/location likhne ke liye employees.edit (API bhi yehi maangti hai); baqi sirf dekh sakte hain */
+  readonly canEdit = inject(PermissionService).hasAny(P.employeesEdit);
   private readonly alert = inject(AlertService);
   private readonly translate = inject(TranslateService);
 

@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { AmountPipe } from '../../../shared/pipes/amount.pipe';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { AlertService } from '../../../services/alert/alert';
+import { P, PermissionService } from '../../../core/auth/permissions';
 import { PayrollService } from '../payroll.service';
 import { DEFAULT_PAGE_SIZE, PaginationComponent } from '../../../shared/pagination/pagination';
 import {
@@ -24,6 +25,9 @@ type Filter = 'all' | 'unassigned';
 })
 export class EmployeeSalariesComponent {
   private readonly api = inject(PayrollService);
+  private readonly perm = inject(PermissionService);
+  /** Salary set/revise, adjust/exclude, pay group badalna = payroll.run; view.all / approve wale sirf dekhte hain */
+  readonly canRun = this.perm.hasAny(P.payrollRun);
   private readonly alert = inject(AlertService);
   private readonly translate = inject(TranslateService);
 
@@ -158,7 +162,7 @@ export class EmployeeSalariesComponent {
         this.history.set([...h].sort((a, b) => b.effectiveFrom.localeCompare(a.effectiveFrom)));
         const cur = this.current();
         if (cur) this.api.getTemplate(cur.salaryTemplateId).subscribe({ next: t => this.template.set(t) });
-        if (!h.length) this.startRevise();
+        if (!h.length && this.canRun) this.startRevise();
       },
       error: e => this.fail(e, 'salaries.errors.load')
     });
