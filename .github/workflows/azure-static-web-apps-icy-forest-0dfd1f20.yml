@@ -17,6 +17,8 @@ jobs:
   build_and_deploy_job:
     runs-on: ubuntu-latest
     name: Build Angular App
+    env:
+      SWA_TOKEN: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
 
     steps:
       - name: Checkout
@@ -36,3 +38,15 @@ jobs:
 
       - name: Build Angular application
         run: npm run build
+
+      # Azure Static Web Apps (Free): sirf main par push, aur sirf jab secret set ho
+      # (HRCoreWebApi deploy/azure/deploy.ps1 -Frontend token deta hai)
+      - name: Deploy to Azure Static Web Apps
+        if: github.event_name == 'push' && env.SWA_TOKEN != ''
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist/hr-ui/browser
+          skip_app_build: true
+          skip_api_build: true
