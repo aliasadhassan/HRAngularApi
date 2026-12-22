@@ -1,23 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTestDefaults } from '../../../testing/test-providers';
+import { LoaderComponent } from './loader';
 
-import { Loader } from './loader';
-
-describe('Loader', () => {
-  let component: Loader;
-  let fixture: ComponentFixture<Loader>;
+describe('LoaderComponent', () => {
+  let fixture: ComponentFixture<LoaderComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Loader]
-    })
-    .compileComponents();
+      imports: [LoaderComponent],
+      providers: provideTestDefaults()
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(Loader);
-    component = fixture.componentInstance;
+    fixture = TestBed.createComponent(LoaderComponent);
     await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });

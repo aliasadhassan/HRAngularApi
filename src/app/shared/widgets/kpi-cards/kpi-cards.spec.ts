@@ -1,23 +1,21 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideTestDefaults } from '../../../../testing/test-providers';
+import { KpiCardsComponent } from './kpi-cards';
 
-import { KpiCards } from './kpi-cards';
-
-describe('KpiCards', () => {
-  let component: KpiCards;
-  let fixture: ComponentFixture<KpiCards>;
+describe('KpiCardsComponent', () => {
+  let fixture: ComponentFixture<KpiCardsComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [KpiCards]
-    })
-    .compileComponents();
+      imports: [KpiCardsComponent],
+      providers: provideTestDefaults()
+    }).compileComponents();
 
-    fixture = TestBed.createComponent(KpiCards);
-    component = fixture.componentInstance;
+    fixture = TestBed.createComponent(KpiCardsComponent);
     await fixture.whenStable();
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 });
